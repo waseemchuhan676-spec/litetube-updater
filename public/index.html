@@ -35,8 +35,121 @@
     transform: scale(1.04);
     box-shadow: 0 0 20px rgba(255, 204, 0, 0.4);
   }
+  summary:focus {
+    outline: 3px solid #FFCC00;
+    outline-offset: 3px;
+  }
   a { color: #93C5FD; }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: #FFCC00;
+    color: #0a1628;
+    font-weight: 700;
+    padding: 10px 16px;
+    z-index: 100;
+    border-radius: 0 0 8px 0;
+  }
+  .skip-link:focus { left: 0; transform: none; }
+
+  /* ---------- Header / navigation (Step 2) ---------- */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10, 22, 40, 0.97);
+    border-bottom: 1px solid #243a5e;
+  }
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    flex: none;
+    white-space: nowrap;
+  }
+  .brand svg { display: block; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    list-style: none;
+    padding: 0;
+  }
+  .nav-links a {
+    color: #F1F1F1;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { background: #12233d; }
+  .nav-cta {
+    flex: none;
+    background: #FF0000;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px 16px;
+    border-radius: 999px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .nav-cta:hover { background: #D90000; }
+  .menu-btn {
+    display: none;
+    background: #12233d;
+    border: 1px solid #243a5e;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex: none;
+  }
+  @media (max-width: 820px) {
+    .brand { font-size: 18px; gap: 8px; }
+    .nav { gap: 10px; padding: 10px 16px; }
+    .nav-cta { margin-left: auto; font-size: 14px; padding: 10px 12px; }
+    .menu-btn { display: inline-block; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      background: #0a1628;
+      border-bottom: 1px solid #243a5e;
+      padding: 8px 16px 16px;
+      margin: 0;
+      gap: 2px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 12px; font-size: 16px; }
+  }
 
   /* ---------- Hero ---------- */
   .hero { text-align: center; padding: 24px 0 8px; }
@@ -54,6 +167,13 @@
   .tagline {
     color: #AAAAAA;
     font-size: 19px;
+    max-width: 720px;
+    margin: 0 auto 12px;
+  }
+  .hero-sub {
+    color: #F1F1F1;
+    font-size: 17px;
+    font-weight: 600;
     max-width: 720px;
     margin: 0 auto 20px;
   }
@@ -84,25 +204,50 @@
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
   .cta:hover { background: #D90000; }
-  .secondary-links { margin-bottom: 32px; }
+  .cta--secondary {
+    background: #12233d;
+    border: 1px solid #243a5e;
+    font-size: 18px;
+  }
+  .cta--secondary:hover { background: #243a5e; }
+  .cta--small {
+    display: inline-block;
+    width: auto;
+    max-width: none;
+    font-size: 18px;
+    padding: 14px 24px;
+    margin: 8px 0 0;
+  }
+  .secondary-links { margin-bottom: 20px; }
   .secondary-links a { font-size: 15px; margin: 0 10px; }
+  .compat-row {
+    color: #AAAAAA;
+    font-size: 14px;
+    margin: 0 auto 32px;
+  }
 
   /* ---------- App preview mockup (pure CSS, decorative) ---------- */
   .mockup {
     max-width: 640px;
-    margin: 0 auto 40px;
+    margin: 0 auto 10px;
     background: #0a1628;
     border: 1px solid #243a5e;
     border-radius: 18px;
     padding: 16px;
     text-align: left;
   }
+  .mockup-caption {
+    text-align: center;
+    color: #9AA3B2;
+    font-size: 14px;
+    margin: 0 auto 40px;
+  }
   .mockup-search {
     background: #12233d;
     border: 1px solid #243a5e;
     border-radius: 999px;
     padding: 10px 16px;
-    color: #717171;
+    color: #9AA3B2;
     font-size: 15px;
     margin-bottom: 14px;
   }
@@ -217,7 +362,7 @@
   .legal h2 { text-align: left; font-size: 20px; }
   .legal p { margin: 0 0 10px; }
   .legal p:last-child { margin-bottom: 0; }
-  footer { text-align: center; color: #717171; font-size: 14px; }
+  footer { text-align: center; color: #9AA3B2; font-size: 14px; }
   .dl-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0; }
   @media (min-width: 820px) { .dl-grid { grid-template-columns: repeat(3, 1fr); } }
   .dl-card { background: #12233d; border: 1px solid #243a5e; border-radius: 16px; padding: 24px; }
@@ -236,28 +381,143 @@
   .copy-btn { background: #12233d; border: 1px solid #93C5FD; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer; flex: none; }
   .copy-btn:hover { background: #243a5e; }
   .legal strong { color: #F1F1F1; }
+
+  /* ---------- Android TV section (Step 2) ---------- */
+  .tv-section {
+    background: #12233d;
+    border: 1px solid #243a5e;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 44px;
+  }
+  .tv-section h2 { text-align: left; }
+  .tv-section p { color: #AAAAAA; margin: 0 0 12px; }
+  .tv-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  @media (min-width: 820px) {
+    .tv-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+  }
+  .tv-screen {
+    position: relative;
+    background: linear-gradient(135deg, #12233d 0%, #0a1628 100%);
+    border: 1px solid #243a5e;
+    border-radius: 12px;
+    aspect-ratio: 16 / 9;
+    min-height: 180px;
+    overflow: hidden;
+  }
+  .tv-keys { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .tv-keys span {
+    background: #0a1628;
+    border: 1px solid #243a5e;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #F1F1F1;
+  }
+
+  /* ---------- How it works (Step 2) ---------- */
+  .how .grid { margin-bottom: 16px; }
+  .how-link { text-align: center; margin: 0 0 44px; }
+
+  /* ---------- FAQ (Step 2) ---------- */
+  .faq { margin-bottom: 44px; }
+  .faq details {
+    background: #12233d;
+    border: 1px solid #243a5e;
+    border-radius: 16px;
+    padding: 18px 24px;
+    margin-bottom: 12px;
+  }
+  .faq summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+  .faq details p { color: #AAAAAA; margin: 10px 0 0; }
+  .faq code {
+    background: #0a1628;
+    border: 1px solid #243a5e;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 14px;
+    color: #F1F1F1;
+    word-break: break-all;
+  }
+
+  /* ---------- Sticky mobile download bar (Step 2) ---------- */
+  .sticky-cta { display: none; }
+  @media (max-width: 640px) {
+    .sticky-cta {
+      display: block;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(10, 22, 40, 0.97);
+      border-top: 1px solid #243a5e;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .sticky-cta a {
+      display: block;
+      background: #FF0000;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      min-height: 48px;
+    }
+    body { padding-bottom: 78px; }
+  }
+
+  /* ---------- Reduced motion (Step 2) ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    a:focus, button:focus { transform: none; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Header / navigation (Step 2) -->
+<header class="site-header" id="top">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 22" width="28" height="20" aria-hidden="true"><rect width="32" height="22" rx="5" fill="#FF0000"/><path d="M13 7.5 L22 11 L13 14.5 Z" fill="#FFFFFF"/></svg> LittleTube</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#android-tv">Android TV</a></li>
+      <li><a href="#install">Installation Guide</a></li>
+      <li><a href="https://github.com/waseemchuhan676-spec/litetube">GitHub</a></li>
+    </ul>
+    <a class="nav-cta" href="https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk" aria-label="Download LittleTube APK, version 1.10.0">⬇ Download</a>
+    <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰ Menu</button>
+  </nav>
+</header>
+
+<main class="wrap" id="main">
 
   <!-- Hero -->
   <header class="hero">
     <div class="app-icon" aria-hidden="true"><svg viewBox="0 0 32 22" width="72" height="50" aria-hidden="true"><rect width="32" height="22" rx="5" fill="#FF0000"/><path d="M13 7.5 L22 11 L13 14.5 Z" fill="#FFFFFF"/></svg></div>
-    <h1>LittleTube</h1>
-    <p class="tagline">Ultra-lightweight video player for mobile &amp; low-spec Android TV boxes. Direct gallery downloads, zero bloat, anti-crash playback.</p>
+    <h1>Watch Videos. Download Simply.</h1>
+    <p class="tagline">LittleTube is a lightweight Android video player designed for Android phones and low-spec Android TV boxes.</p>
+    <p class="hero-sub">Simple playback. Easy downloads. A lightweight experience.</p>
     <!-- Default state is the safe fallback: correct even if JS never runs. -->
     <div><span class="badge" id="versionBadge">Latest Release: v1.10.0</span></div>
-    <a class="cta" id="downloadBtn" aria-label="Download LittleTube APK, version 1.10.0" href="https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk">⬇ Download APK (Direct)</a>
+    <a class="cta" id="downloadBtn" aria-label="Download LittleTube APK, version 1.10.0" href="https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk">⬇ Download LittleTube</a>
+    <a class="cta cta--secondary" href="#features">Explore Features</a>
     <p class="secondary-links">
       <a href="https://github.com/waseemchuhan676-spec/litetube">View Source on GitHub</a>
       <a href="https://github.com/waseemchuhan676-spec/litetube/releases">Changelog (Releases)</a>
     </p>
+    <p class="compat-row">Android 5.0+ · 7.26 MB · v1.10.0 · Phones, tablets, Android TV, Google TV &amp; TV boxes</p>
   </header>
 
   <!-- App preview: CSS-only mockup of the player interface.
        Decorative (role="img"), deliberately NOT focusable, so a TV remote
-       never lands on a control that does nothing. -->
+       never lands on a control that does nothing. It is an illustrated
+       preview, not an app screenshot — no screenshots exist yet. -->
   <section class="mockup" role="img" aria-label="Preview of the LittleTube player: search bar, video area, and Download to Gallery button.">
     <div class="mockup-search">🔍&nbsp; Search videos…</div>
     <div class="mockup-video">
@@ -270,26 +530,11 @@
       <span class="mockup-btn-ghost">▶ Watch</span>
     </div>
   </section>
-
-  <!-- Download details: verified release facts (Step 1). -->
-  <section class="facts" aria-labelledby="downloadDetailsTitle">
-    <h2 id="downloadDetailsTitle">Download details — current stable release</h2>
-    <table>
-      <tr><th scope="row">Version</th><td><strong>1.10.0</strong> (build 11)</td></tr>
-      <tr><th scope="row">Released</th><td>8 November 2026</td></tr>
-      <tr><th scope="row">APK size</th><td>7.26 MB (7,613,221 bytes)</td></tr>
-      <tr><th scope="row">Requires</th><td>Android 5.0 or later</td></tr>
-      <tr><th scope="row">Devices</th><td>Android phones, tablets, Android TV, Google TV and TV boxes</td></tr>
-      <tr><th scope="row">Price / ads</th><td>Free, no ads</td></tr>
-      <tr><th scope="row">SHA-256 checksum</th><td><span class="sha-row"><code id="sha256Value">f63c3672382151842b002092625720509efd2fba6762144d816fe4b4aa4339a6</code> <button class="copy-btn" type="button" onclick="copySha256(this)" aria-label="Copy SHA-256 checksum">Copy</button></span></td></tr>
-      <tr><th scope="row">Release &amp; changelog</th><td><a href="https://github.com/waseemchuhan676-spec/litetube/releases/tag/v1.10.0">v1.10.0 release notes</a> · <a href="https://github.com/waseemchuhan676-spec/litetube/releases">All releases (changelog)</a></td></tr>
-    </table>
-    <p>Compare after downloading: on Windows run <code>certutil -hashfile littletube.apk SHA256</code>; on Mac or Linux run <code>shasum -a 256 littletube.apk</code> or <code>sha256sum littletube.apk</code>. If the hash differs, do not install the file.</p>
-  </section>
+  <p class="mockup-caption">Illustrated preview of the player interface — not an app screenshot.</p>
 
   <!-- Features -->
-  <section>
-    <h2>Why LittleTube</h2>
+  <section id="features" aria-labelledby="featuresTitle">
+    <h2 id="featuresTitle">Why LittleTube</h2>
     <div class="grid">
       <article class="card">
         <h3>⬇ Direct Gallery Downloads</h3>
@@ -303,12 +548,76 @@
         <h3>🌐 100% Serverless</h3>
         <p>Zero proxy servers. Streams resolve and play directly over your own internet connection — nothing in the middle.</p>
       </article>
+      <article class="card">
+        <h3>📺 Android TV Support</h3>
+        <p>Built for the big screen. D-pad navigation, large cards and a remote-friendly layout on Android TV, Google TV and TV boxes.</p>
+      </article>
+      <article class="card">
+        <h3>🕹️ D-pad Navigation</h3>
+        <p>Every control is reachable with a TV remote. Focus is always visible, and it never gets trapped.</p>
+      </article>
+      <article class="card">
+        <h3>🔍 Search</h3>
+        <p>Search videos or paste a link. Suggestions and recent searches make finding the next video quick.</p>
+      </article>
+      <article class="card">
+        <h3>▶️ Native Media3 Playback</h3>
+        <p>Plays with AndroidX Media3 (ExoPlayer) and hardware decoding for smooth video on low-spec devices.</p>
+      </article>
+      <article class="card">
+        <h3>🚫 No Ads, No Account</h3>
+        <p>Free, with no ads, no sign-in and no analytics. Your searches and downloads stay on your device.</p>
+      </article>
     </div>
   </section>
 
+  <!-- Android TV -->
+  <section class="tv-section" id="android-tv" aria-labelledby="tvTitle">
+    <h2 id="tvTitle">Built for Android TV</h2>
+    <div class="tv-grid">
+      <div>
+        <p>Enjoy a simple video browsing and playback experience on compatible Android TV devices.</p>
+        <p>Drive everything with your remote: arrow keys move focus, OK selects, and the focus ring is always easy to see. No touch screen needed, no mouse, no keyboard.</p>
+        <p><a href="fire-tv-stick.html">Fire TV Stick installation guide →</a></p>
+        <p><a class="cta cta--small" href="https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk" aria-label="Download LittleTube APK for Android TV, version 1.10.0">⬇ Download for Android TV</a></p>
+      </div>
+      <div class="tv-mock" role="img" aria-label="Illustrated preview of LittleTube on a TV: video playing, with remote-control keys shown below.">
+        <div class="tv-screen">
+          <div class="mockup-play" aria-hidden="true"></div>
+          <div class="mockup-title">Your video, on the big screen</div>
+          <div class="mockup-progress" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="tv-keys"><span>▲ ▼ ◀ ▶ Navigate</span><span>OK Select</span><span>⏯ Play / Pause</span><span>⏪ ⏩ Seek 10s</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how" aria-labelledby="howTitle">
+    <h2 id="howTitle">How It Works</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="step-num">1</span>
+        <h3>Download the APK</h3>
+        <p>Tap the download button to get the official APK from GitHub Releases — version 1.10.0, 7.26 MB.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">2</span>
+        <h3>Install on your device</h3>
+        <p>Open the file and allow “Install unknown apps” for your browser or file manager. Works on phones, tablets and Android TV.</p>
+      </article>
+      <article class="card">
+        <span class="step-num">3</span>
+        <h3>Search, play, download</h3>
+        <p>Search for a video or paste a link, then watch it or save it to your gallery.</p>
+      </article>
+    </div>
+    <p class="how-link"><a href="#install">See the full installation guide →</a></p>
+  </section>
+
   <!-- Installation -->
-  <section>
-    <h2>Install in Minutes</h2>
+  <section id="install" aria-labelledby="installTitle">
+    <h2 id="installTitle">Install in Minutes</h2>
     <div class="grid">
       <article class="card">
         <span class="step-num">1</span>
@@ -339,9 +648,58 @@
     </div>
   </section>
 
-  <!-- Legal / sideloading notice -->
-    <section>
-    <h2>Download LittleTube</h2>
+  <!-- Download details: verified release facts (Step 1). -->
+  <section class="facts" id="download" aria-labelledby="downloadDetailsTitle">
+    <h2 id="downloadDetailsTitle">Download details — current stable release</h2>
+    <table>
+      <tr><th scope="row">Version</th><td><strong>1.10.0</strong> (build 11)</td></tr>
+      <tr><th scope="row">Released</th><td>8 November 2026</td></tr>
+      <tr><th scope="row">APK size</th><td>7.26 MB (7,613,221 bytes)</td></tr>
+      <tr><th scope="row">Requires</th><td>Android 5.0 or later</td></tr>
+      <tr><th scope="row">Devices</th><td>Android phones, tablets, Android TV, Google TV and TV boxes</td></tr>
+      <tr><th scope="row">Price / ads</th><td>Free, no ads</td></tr>
+      <tr><th scope="row">SHA-256 checksum</th><td><span class="sha-row"><code id="sha256Value">f63c3672382151842b002092625720509efd2fba6762144d816fe4b4aa4339a6</code> <button class="copy-btn" type="button" onclick="copySha256(this)" aria-label="Copy SHA-256 checksum">Copy</button></span></td></tr>
+      <tr><th scope="row">Release &amp; changelog</th><td><a href="https://github.com/waseemchuhan676-spec/litetube/releases/tag/v1.10.0">v1.10.0 release notes</a> · <a href="https://github.com/waseemchuhan676-spec/litetube/releases">All releases (changelog)</a></td></tr>
+    </table>
+    <p>Compare after downloading: on Windows run <code>certutil -hashfile littletube.apk SHA256</code>; on Mac or Linux run <code>shasum -a 256 littletube.apk</code> or <code>sha256sum littletube.apk</code>. If the hash differs, do not install the file.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Frequently Asked Questions</h2>
+    <details>
+      <summary>What is LittleTube?</summary>
+      <p>LittleTube is a lightweight Android video player for Android phones and low-spec Android TV boxes. You can search for videos, play them, and download them directly to your device gallery. It is free, has no ads, and needs no account.</p>
+    </details>
+    <details>
+      <summary>Does LittleTube support Android TV?</summary>
+      <p>Yes. LittleTube is built for Android TV, Google TV and Android TV boxes, with D-pad navigation designed for a TV remote. See the <a href="#android-tv">Android TV section</a> above.</p>
+    </details>
+    <details>
+      <summary>How do I install the APK?</summary>
+      <p>Download the APK from the button on this page, open the downloaded file, and allow “Install unknown apps” for your browser or file manager when asked. You can also install it from a USB stick or with ADB. See the <a href="#install">installation guide</a>.</p>
+    </details>
+    <details>
+      <summary>Where can I download the latest version?</summary>
+      <p>From the Download button on this page, which points to the official release on GitHub, or directly from the <a href="https://github.com/waseemchuhan676-spec/litetube/releases">GitHub Releases page</a>. The current stable version is 1.10.0.</p>
+    </details>
+    <details>
+      <summary>How do I update the app?</summary>
+      <p>The app checks <code>https://littletube.vercel.app/update.json</code> for a newer version. When one is available it downloads the update, verifies its SHA-256 checksum, and Android's installer asks you before installing. You can also download the newest APK from this page.</p>
+    </details>
+    <details>
+      <summary>Where can I find the source code?</summary>
+      <p>The full source code is public on <a href="https://github.com/waseemchuhan676-spec/litetube">GitHub</a>.</p>
+    </details>
+    <details>
+      <summary>What should I do if a download fails?</summary>
+      <p>Check your connection and try again. After downloading, compare the file's SHA-256 checksum with the one in the <a href="#download">download details</a> — if it differs, do not install the file. If the problem continues, report it on <a href="https://github.com/waseemchuhan676-spec/litetube/issues">GitHub Issues</a>.</p>
+    </details>
+  </section>
+
+  <!-- Download LittleTube -->
+  <section aria-labelledby="downloadOptionsTitle">
+    <h2 id="downloadOptionsTitle">Download LittleTube</h2>
     <div class="dl-grid">
       <div class="dl-card">
         <h3>📱 For Android</h3>
@@ -376,11 +734,16 @@
   </section>
 
   <footer>
-    <p><a href="how-to-run-youtube-on-led-tv.html">How to Run YouTube on LED TV</a> · <a href="led-tv-mein-youtube-kaisy-chalain.html">LED TV Mein YouTube (Roman Urdu)</a> · <a href="android-tv-video-downloader.html">Video Downloader for Android TV</a> · <a href="fire-tv-stick.html">Fire TV Stick</a> · <a href="vidmate-for-android-tv.html">VidMate for Android TV</a> · <a href="download-android.html">Download for Android</a> · <a href="download-pc.html">Download for PC</a> · <a href="download-apple.html">Download for Apple</a> · <a href="privacy.html">Privacy</a></p>
+    <p><a href="how-to-run-youtube-on-led-tv.html">How to Run YouTube on LED TV</a> · <a href="led-tv-mein-youtube-kaisy-chalain.html">LED TV Mein YouTube (Roman Urdu)</a> · <a href="android-tv-video-downloader.html">Video Downloader for Android TV</a> · <a href="fire-tv-stick.html">Fire TV Stick</a> · <a href="vidmate-for-android-tv.html">VidMate for Android TV</a> · <a href="download-android.html">Download for Android</a> · <a href="download-pc.html">Download for PC</a> · <a href="download-apple.html">Download for Apple</a> · <a href="#faq">FAQ</a> · <a href="privacy.html">Privacy</a></p>
     <p>LittleTube · Open source on <a href="https://github.com/waseemchuhan676-spec/litetube">GitHub</a> · Built for phones and low-spec Android TV boxes.</p>
   </footer>
 
 </main>
+
+<!-- Sticky mobile download bar (Step 2): small screens only, never covers content (body padding-bottom). -->
+<div class="sticky-cta">
+  <a href="https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk" aria-label="Download LittleTube APK, version 1.10.0">⬇ Download LittleTube — v1.10.0</a>
+</div>
 
 <script>
   // Resilient version & download engine.
@@ -491,6 +854,36 @@
       fallback();
     }
   }
+</script>
+<script>
+  // Mobile menu toggle (Step 2). No dependency; without JS the menu
+  // simply stays hidden on small screens and the links remain reachable
+  // via the footer.
+  (function () {
+    var btn = document.getElementById("menuBtn");
+    var links = document.getElementById("navLinks");
+    if (!btn || !links) return;
+    btn.addEventListener("click", function () {
+      var open = links.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    links.addEventListener("click", function (e) {
+      if (e.target && e.target.tagName === "A") {
+        links.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && links.classList.contains("open")) {
+        links.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Open menu");
+        btn.focus();
+      }
+    });
+  })();
 </script>
 </body>
 </html>
