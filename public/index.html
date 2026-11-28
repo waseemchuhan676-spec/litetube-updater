@@ -222,6 +222,20 @@
   @media (min-width: 820px) { .dl-grid { grid-template-columns: repeat(3, 1fr); } }
   .dl-card { background: #12233d; border: 1px solid #243a5e; border-radius: 16px; padding: 24px; }
   .dl-card h3 { margin-top: 0; }
+  /* ---------- Download details + trust (Step 1) ---------- */
+  .facts { background: #12233d; border: 1px solid #243a5e; border-radius: 16px; padding: 24px; margin-bottom: 44px; text-align: left; }
+  .facts h2 { text-align: left; margin-bottom: 12px; }
+  .facts table { width: 100%; border-collapse: collapse; }
+  .facts th, .facts td { border-bottom: 1px solid #243a5e; padding: 10px 4px; text-align: left; vertical-align: top; }
+  .facts th { color: #F1F1F1; width: 34%; font-weight: 700; }
+  .facts td { color: #AAAAAA; }
+  .facts tr:last-child th, .facts tr:last-child td { border-bottom: none; }
+  .facts code { background: #0a1628; border: 1px solid #243a5e; border-radius: 6px; padding: 2px 6px; font-size: 13px; color: #F1F1F1; word-break: break-all; }
+  .facts p { margin: 14px 0 0; }
+  .sha-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .copy-btn { background: #12233d; border: 1px solid #93C5FD; color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer; flex: none; }
+  .copy-btn:hover { background: #243a5e; }
+  .legal strong { color: #F1F1F1; }
 </style>
 </head>
 <body>
@@ -233,8 +247,8 @@
     <h1>LittleTube</h1>
     <p class="tagline">Ultra-lightweight video player for mobile &amp; low-spec Android TV boxes. Direct gallery downloads, zero bloat, anti-crash playback.</p>
     <!-- Default state is the safe fallback: correct even if JS never runs. -->
-    <div><span class="badge" id="versionBadge">Latest Release: v1.0.0</span></div>
-    <a class="cta" id="downloadBtn" href="https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk">⬇ Download APK (Direct)</a>
+    <div><span class="badge" id="versionBadge">Latest Release: v1.10.0</span></div>
+    <a class="cta" id="downloadBtn" aria-label="Download LittleTube APK, version 1.10.0" href="https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk">⬇ Download APK (Direct)</a>
     <p class="secondary-links">
       <a href="https://github.com/waseemchuhan676-spec/litetube">View Source on GitHub</a>
       <a href="https://github.com/waseemchuhan676-spec/litetube/releases">Changelog (Releases)</a>
@@ -255,6 +269,22 @@
       <span class="mockup-btn">⬇ Download to Gallery</span>
       <span class="mockup-btn-ghost">▶ Watch</span>
     </div>
+  </section>
+
+  <!-- Download details: verified release facts (Step 1). -->
+  <section class="facts" aria-labelledby="downloadDetailsTitle">
+    <h2 id="downloadDetailsTitle">Download details — current stable release</h2>
+    <table>
+      <tr><th scope="row">Version</th><td><strong>1.10.0</strong> (build 11)</td></tr>
+      <tr><th scope="row">Released</th><td>8 November 2026</td></tr>
+      <tr><th scope="row">APK size</th><td>7.26 MB (7,613,221 bytes)</td></tr>
+      <tr><th scope="row">Requires</th><td>Android 5.0 or later</td></tr>
+      <tr><th scope="row">Devices</th><td>Android phones, tablets, Android TV, Google TV and TV boxes</td></tr>
+      <tr><th scope="row">Price / ads</th><td>Free, no ads</td></tr>
+      <tr><th scope="row">SHA-256 checksum</th><td><span class="sha-row"><code id="sha256Value">f63c3672382151842b002092625720509efd2fba6762144d816fe4b4aa4339a6</code> <button class="copy-btn" type="button" onclick="copySha256(this)" aria-label="Copy SHA-256 checksum">Copy</button></span></td></tr>
+      <tr><th scope="row">Release &amp; changelog</th><td><a href="https://github.com/waseemchuhan676-spec/litetube/releases/tag/v1.10.0">v1.10.0 release notes</a> · <a href="https://github.com/waseemchuhan676-spec/litetube/releases">All releases (changelog)</a></td></tr>
+    </table>
+    <p>Compare after downloading: on Windows run <code>certutil -hashfile littletube.apk SHA256</code>; on Mac or Linux run <code>shasum -a 256 littletube.apk</code> or <code>sha256sum littletube.apk</code>. If the hash differs, do not install the file.</p>
   </section>
 
   <!-- Features -->
@@ -315,7 +345,7 @@
     <div class="dl-grid">
       <div class="dl-card">
         <h3>📱 For Android</h3>
-        <p>Phones and Android TV. Version 1.0.0, Android 5.0+, free, no ads.</p>
+        <p>Phones and Android TV. Version 1.10.0, Android 5.0+, free, no ads.</p>
         <p><a href="download-android.html">Download for Android →</a></p>
       </div>
       <div class="dl-card">
@@ -330,6 +360,15 @@
       </div>
     </div>
   </section>
+  <!-- Trust: where the APK comes from, how updates are verified (Step 1). -->
+  <section class="legal" aria-labelledby="trustTitle">
+    <h2 id="trustTitle">Download with confidence</h2>
+    <p><strong>Where the APK comes from.</strong> Every release is built automatically by GitHub Actions from the public source code and attached to the release on GitHub. The download button above points directly at that official release file — never at a copy on another site.</p>
+    <p><strong>Inspect the source.</strong> The full source code is public on <a href="https://github.com/waseemchuhan676-spec/litetube">GitHub</a>, and the release page lists every version.</p>
+    <p><strong>How updates work.</strong> The app checks <code>https://littletube.vercel.app/update.json</code> for a newer version. It downloads an update only when the version number is higher, verifies the APK's SHA-256 checksum before installing, and Android's installer always asks you before anything installs.</p>
+    <p><strong>Permissions.</strong> The app asks for Internet (streaming), network state, permission to install updates, microphone only when you tap the mic button for voice search, and storage only on Android 9 and below. It has no account, no sign-in, no ads and no analytics. See the <a href="privacy.html">Privacy Policy</a>.</p>
+    <p><strong>Report a bug.</strong> Found a problem? Open an issue on <a href="https://github.com/waseemchuhan676-spec/litetube/issues">GitHub Issues</a>.</p>
+  </section>
   <section class="legal">
     <h2>Sideloading Notice</h2>
     <p>LittleTube is not distributed through Google Play. Installing it requires allowing “Install unknown apps” for your browser or file manager — a standard Android permission for apps installed outside the store.</p>
@@ -337,7 +376,7 @@
   </section>
 
   <footer>
-    <p><a href="how-to-run-youtube-on-led-tv.html">How to Run YouTube on LED TV</a> · <a href="led-tv-mein-youtube-kaisy-chalain.html">LED TV Mein YouTube (Roman Urdu)</a> · <a href="android-tv-video-downloader.html">Video Downloader for Android TV</a> · <a href="fire-tv-stick.html">Fire TV Stick</a> · <a href="vidmate-for-android-tv.html">VidMate for Android TV</a> · <a href="download-android.html">Download for Android</a> · <a href="download-pc.html">Download for PC</a> · <a href="download-apple.html">Download for Apple</a></p>
+    <p><a href="how-to-run-youtube-on-led-tv.html">How to Run YouTube on LED TV</a> · <a href="led-tv-mein-youtube-kaisy-chalain.html">LED TV Mein YouTube (Roman Urdu)</a> · <a href="android-tv-video-downloader.html">Video Downloader for Android TV</a> · <a href="fire-tv-stick.html">Fire TV Stick</a> · <a href="vidmate-for-android-tv.html">VidMate for Android TV</a> · <a href="download-android.html">Download for Android</a> · <a href="download-pc.html">Download for PC</a> · <a href="download-apple.html">Download for Apple</a> · <a href="privacy.html">Privacy</a></p>
     <p>LittleTube · Open source on <a href="https://github.com/waseemchuhan676-spec/litetube">GitHub</a> · Built for phones and low-spec Android TV boxes.</p>
   </footer>
 
@@ -346,13 +385,13 @@
 <script>
   // Resilient version & download engine.
   // Design rule: the HTML defaults above are ALREADY the safe fallback
-  // (badge "Latest Release: v1.0.0", button -> direct APK download).
+  // (badge "Latest Release: v1.10.0", button -> direct APK download).
   // JavaScript only ever IMPROVES that state on a successful fetch.
   // Any failure — network, timeout, bad JSON, old browser — leaves the
   // fallback in place and NEVER shows an error to the user.
   (function () {
     var FALLBACK_APK = "https://github.com/waseemchuhan676-spec/litetube/releases/latest/download/littletube.apk";
-    var FALLBACK_VERSION = "v1.0.0";
+    var FALLBACK_VERSION = "v1.10.0";
     var badge = document.getElementById("versionBadge");
     var btn = document.getElementById("downloadBtn");
     if (!badge || !btn) return;
@@ -422,6 +461,36 @@
       /* Any unexpected error: fallback stays. Never show it to the user. */
     }
   })();
+</script>
+<script>
+  // Copy the SHA-256 checksum (Step 1). Works on old TV browsers too:
+  // navigator.clipboard when available, textarea fallback otherwise.
+  function copySha256(btn) {
+    var el = document.getElementById("sha256Value");
+    if (!el || !btn) return;
+    var text = el.textContent.replace(/\s+/g, "");
+    function done(ok) {
+      btn.textContent = ok ? "Copied ✓" : "Copy failed — select the hash manually";
+      setTimeout(function () { btn.textContent = "Copy"; }, 2500);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
 </script>
 </body>
 </html>

@@ -20,7 +20,7 @@
 
 ## Download pages
 
-- [Download LittleTube for Android](https://littletube.vercel.app/download-android.html): APK download for Android phones, tablets, Android TV and Google TV — version 1.0.0, Android 5.0+, free, no ads, with install steps and FAQs.
+- [Download LittleTube for Android](https://littletube.vercel.app/download-android.html): APK download for Android phones, tablets, Android TV and Google TV — version 1.10.0, Android 5.0+, free, no ads, with install steps and FAQs.
 - [LittleTube for PC](https://littletube.vercel.app/download-pc.html): Watch in your browser with the web player (no install), or run the full Android app on a PC with an emulator — with steps and FAQs.
 - [LittleTube for iPhone & iPad](https://littletube.vercel.app/download-apple.html): Honest answer — not available for iOS, because APK files cannot be installed on iPhones or iPads.
 
@@ -29,3 +29,7 @@
 - [LittleTube app source](https://github.com/waseemchuhan676-spec/litetube): Android app source code (Kotlin, AndroidX Media3, NewPipeExtractor). Includes the in-app updater, Gallery downloader, and TV D-pad navigation.
 - [LittleTube releases](https://github.com/waseemchuhan676-spec/litetube/releases): Published APK releases with SHA-256 hashes.
 - [This site's source](https://github.com/waseemchuhan676-spec/litetube-updater): Source of this landing page, the update manifest, and the Vercel configuration.
+
+## Legal
+
+- [Privacy Policy](https://littletube.vercel.app/privacy.html): What LittleTube collects (nothing), what the app accesses, and how the website handles data.
