@@ -1,0 +1,20 @@
+{
+  "config": {
+    "client": "mweb",
+    "endpoints": {},
+    "fallbackOrder": [
+      "sabr",
+      "dash",
+      "progressive"
+    ],
+    "featureFlags": {
+      "configLiveTest": true
+    },
+    "notes": "v1 initial signed config. No behaviour change vs baked-in defaults except diagnostics (cfg=v1). client mweb = current default; empty endpoints/sabr = use baked-in defaults.",
+    "sabr": {},
+    "version": 1
+  },
+  "keyId": "lt-config-1",
+  "signature": "8gAKj9sEw/kJ2LZhwUYQgaQoIMNPiFfa5OCnrSE6bCRhZRjxpjbHD+X1woXEdVLirP9pAEM7C5w5idBzfs6rDg==",
+  "version": 1
+}
