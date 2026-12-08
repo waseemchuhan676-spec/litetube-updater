@@ -3,18 +3,18 @@
     "client": "mweb",
     "endpoints": {},
     "fallbackOrder": [
-      "sabr",
+      "progressive",
       "dash",
-      "progressive"
+      "sabr"
     ],
     "featureFlags": {
       "configLiveTest": true
     },
-    "notes": "v1 initial signed config. No behaviour change vs baked-in defaults except diagnostics (cfg=v1). client mweb = current default; empty endpoints/sabr = use baked-in defaults.",
+    "notes": "v1 initial signed config. No behaviour change vs baked-in defaults except diagnostics (cfg=v1). client mweb = current default; fallbackOrder matches the baked-in playbackSourceFor order (progressive direct URL, then dash, then sabr); empty endpoints/sabr = use baked-in defaults.",
     "sabr": {},
     "version": 1
   },
   "keyId": "lt-config-1",
-  "signature": "8gAKj9sEw/kJ2LZhwUYQgaQoIMNPiFfa5OCnrSE6bCRhZRjxpjbHD+X1woXEdVLirP9pAEM7C5w5idBzfs6rDg==",
+  "signature": "Qk32TubdOV27k8TUaAiFWYTx/I+7b3n8tnpGTHqEfJ2lfaOi8www5z/WVPzTcw2Zjrnlx2YlWBmC7NmVWEVkDQ==",
   "version": 1
 }
